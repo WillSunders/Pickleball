@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pickleball tournaments – design mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root, [data-theme="a"]{
+  --bg:#F5F6F8; --surface:#FFFFFF; --border:#E1E4EA; --text:#0B1626; --muted:#5B6577;
+  --primary:#13294B; --on-primary:#FFFFFF; --link:#13294B;
+  --accent:#F4E04D; --on-accent:#13294B; --live:#D7263D; --on-live:#FFFFFF;
+  --sel-bg:#13294B; --sel-text:#FFFFFF; --tint:#EEF1F6; --win-mark:#F4E04D;
+  --name:"A · Navy & Ball Yellow";
+}
+[data-theme="b"]{
+  --bg:#F7F5F2; --surface:#FFFFFF; --border:#E7E2DA; --text:#1C2127; --muted:#5F6670;
+  --primary:#1C2127; --on-primary:#FFFFFF; --link:#C2410C;
+  --accent:#C2410C; --on-accent:#FFFFFF; --live:#C2410C; --on-live:#FFFFFF;
+  --sel-bg:#C2410C; --sel-text:#FFFFFF; --tint:#F3EEE7; --win-mark:#C2410C;
+}
+[data-theme="c"]{
+  --bg:#F4F6FA; --surface:#FFFFFF; --border:#DEE3EC; --text:#0A0F1C; --muted:#566074;
+  --primary:#1E4ED8; --on-primary:#FFFFFF; --link:#1E4ED8;
+  --accent:#FF7A59; --on-accent:#0A0F1C; --live:#FF7A59; --on-live:#0A0F1C;
+  --sel-bg:#1E4ED8; --sel-text:#FFFFFF; --tint:#EBF0FB; --win-mark:#1E4ED8;
+}
+[data-theme="d"]{
+  --bg:#EEF5FA; --surface:#FFFFFF; --border:#D3E2EE; --text:#0B1A30; --muted:#4E6178;
+  --primary:#142B4F; --on-primary:#FFFFFF; --link:#142B4F;
+  --accent:#F76B1C; --on-accent:#0B1A30; --live:#F76B1C; --on-live:#0B1A30;
+  --sel-bg:#CFE6F3; --sel-text:#142B4F; --tint:#E2EFF8; --win-mark:#F76B1C;
+  --cta-bg:#F76B1C; --cta-text:#0B1A30; --tab-line:#F76B1C; --bar-track:#CFE6F3; --hero-k:#BFE0F2;
+}
+[data-theme="e"]{
+  --bg:#EEF5FA; --surface:#FFFFFF; --border:#D3E2EE; --text:#0B1A30; --muted:#4E6178;
+  --primary:#142B4F; --on-primary:#FFFFFF; --link:#142B4F;
+  --accent:#FF6F4B; --on-accent:#0B1A30; --live:#FF6F4B; --on-live:#0B1A30;
+  --sel-bg:#CFE6F3; --sel-text:#142B4F; --tint:#E2EFF8; --win-mark:#FF6F4B;
+  --cta-bg:#FF6F4B; --cta-text:#0B1A30; --tab-line:#FF6F4B; --bar-track:#CFE6F3; --hero-k:#BFE0F2;
+}
+[data-theme="f"]{
+  --bg:#EEF5FA; --surface:#FFFFFF; --border:#D9E1E6; --text:#0C221C; --muted:#545E66;
+  --primary:#14453A; --on-primary:#FFFFFF; --link:#14453A;
+  --accent:#FF6F4B; --on-accent:#0C221C; --live:#FF6F4B; --on-live:#0C221C;
+  --sel-bg:#CFE6F3; --sel-text:#14453A; --tint:#E2EFF8; --win-mark:#FF6F4B;
+  --cta-bg:#FF6F4B; --cta-text:#0C221C; --tab-line:#FF6F4B; --bar-track:#CFE6F3; --hero-k:#CFE6F3;
+}
+[data-theme="f"] .chip.on{border-color:#9CC8E3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Archivo,system-ui,sans-serif;background:#D9DCE1;color:var(--text);-webkit-font-smoothing:antialiased;padding:24px 16px 48px}
+.num{font-variant-numeric:tabular-nums}
+header.page{max-width:1240px;margin:0 auto 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between}
+header.page h1{font-size:22px;font-weight:700;color:#14171C}
+header.page p{font-size:14px;color:#454B55;margin-top:4px;max-width:560px;line-height:1.5}
+.switch{display:flex;gap:8px;flex-wrap:wrap}
+.switch button{font:inherit;font-size:14px;font-weight:600;padding:10px 14px;border-radius:6px;border:1px solid #B9BEC7;background:#fff;color:#14171C;cursor:pointer;display:flex;align-items:center;gap:8px}
+.switch button[aria-pressed="true"]{border-color:#14171C;box-shadow:0 0 0 1px #14171C}
+.sw{display:inline-flex}.sw i{width:12px;height:12px;display:block}
+.sw i:first-child{border-radius:3px 0 0 3px}.sw i:last-child{border-radius:0 3px 3px 0}
+.phones{max-width:1240px;margin:0 auto;display:flex;gap:28px;flex-wrap:wrap;justify-content:center}
+.col{display:flex;flex-direction:column;gap:10px;align-items:center}
+.col .cap{font-size:13px;color:#454B55;font-weight:600}
+.phone{width:375px;height:780px;background:var(--bg);border-radius:36px;border:10px solid #14171C;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.status{height:36px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:13px;font-weight:600;background:var(--surface)}
+.scroll{flex:1;overflow-y:auto}
+.appbar{background:var(--surface);border-bottom:1px solid var(--border);padding:8px 16px 12px;display:flex;align-items:center;gap:12px}
+.appbar .t{font-size:16px;font-weight:600;flex:1}
+.ico{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.muted{color:var(--muted)}
+.btn{font:inherit;font-size:16px;font-weight:600;border:0;border-radius:6px;padding:12px 16px;background:var(--primary);color:var(--on-primary);width:100%;cursor:pointer}
+.btn.sec{background:var(--surface);color:var(--text);border:1px solid var(--border)}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px;background:var(--tint);color:var(--text)}
+.badge.live{background:var(--live);color:var(--on-live)}
+.badge.live::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.badge.ok{background:#E8F5EC;color:#157F3B}
+.badge.wait{background:#FFF6DB;color:#9A6700}
+.section{padding:20px 16px 8px}
+.section h3{font-size:14px;font-weight:600;color:var(--muted)}
+.list{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.row{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--border)}
+.row:last-child{border-bottom:0}
+.row .main{flex:1;min-width:0}
+.row .ttl{font-size:16px;font-weight:600}
+.row .sub{font-size:14px;color:var(--muted);margin-top:2px}
+.tabs{display:flex;gap:4px;padding:0 16px;background:var(--surface);border-bottom:1px solid var(--border);overflow-x:auto}
+.tabs a{font-size:14px;font-weight:600;padding:12px 8px;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap}
+.tabs a.on{color:var(--text);border-color:var(--tab-line,var(--sel-bg))}
+.chips{display:flex;gap:8px;padding:12px 16px;overflow-x:auto}
+.chip{font-size:14px;font-weight:600;padding:8px 12px;border-radius:6px;border:1px solid var(--border);background:var(--surface);white-space:nowrap}
+.chip.on{background:var(--sel-bg);color:var(--sel-text);border-color:var(--sel-bg)}
+[data-theme="d"] .chip.on,[data-theme="e"] .chip.on{border-color:#9CC8E3}
+.btn.cta-btn{background:var(--cta-bg,var(--primary));color:var(--cta-text,var(--on-primary))}
+/* screen 1 */
+.hero{background:var(--primary);color:var(--on-primary);padding:20px 16px 20px}
+.hero .k{font-size:13px;opacity:.8}
+[data-theme="d"] .hero .k,[data-theme="e"] .hero .k,[data-theme="f"] .hero .k{color:var(--hero-k);opacity:1}
+[data-theme="d"] .hero .ico,[data-theme="e"] .hero .ico,[data-theme="f"] .hero .ico{color:var(--hero-k)}
+.hero h2{font-size:26px;line-height:1.15;font-weight:700;margin:6px 0 14px;letter-spacing:-.01em}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;font-size:14px}
+.facts div{display:flex;gap:8px;align-items:center}
+.cta{padding:16px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;gap:12px;align-items:center}
+.cta .d{font-size:13px;color:var(--muted);flex:1;line-height:1.4}
+.cta .btn{width:auto}
+.spots{font-size:14px;font-weight:600}
+.bar{height:4px;background:var(--bar-track,var(--border));border-radius:2px;margin-top:6px;width:72px;overflow:hidden}.bar i{display:block;height:100%;background:var(--primary)}
+/* screen 2 bracket */
+.bracket{display:flex;gap:0;padding:16px 0 24px 16px;overflow-x:auto}
+.round{display:flex;flex-direction:column;justify-content:space-around;width:200px;flex:none;padding-right:20px;position:relative}
+.round h4{font-size:12px;font-weight:600;color:var(--muted);position:absolute;top:-2px}
+.m{background:var(--surface);border:1px solid var(--border);border-radius:8px;margin:10px 0;position:relative}
+.m .tm{display:flex;align-items:center;gap:8px;padding:7px 10px;font-size:13px;line-height:1.25}
+.m .tm+.tm{border-top:1px solid var(--border)}
+.m .tm .nm{flex:1;min-width:0}
+.m .tm .nm span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m .seed{font-size:11px;color:var(--muted);width:12px}
+.m .sc{display:flex;gap:6px;font-size:13px;color:var(--muted)}
+.m .w{font-weight:700;color:var(--text)}
+.m .w .sc b{color:var(--text)}
+.m .w .seed{color:var(--text)}
+.m .w::after{content:"";width:3px;align-self:stretch;background:var(--win-mark);border-radius:2px;margin-left:2px}
+.m .tm:not(.w)::after{content:"";width:3px;margin-left:2px}
+.m.livem{border-color:var(--live);box-shadow:0 0 0 1px var(--live)}
+.m .meta{font-size:11px;color:var(--muted);padding:5px 10px;border-top:1px solid var(--border);display:flex;justify-content:space-between}
+.round1 .m{margin:6px 0}
+.legend{font-size:12px;color:var(--muted);padding:0 16px 16px;line-height:1.5}
+/* screen 3 courts */
+.courts{display:grid;grid-template-columns:1fr;gap:10px;padding:12px 16px}
+.court{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.court .hd{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid var(--border);font-size:13px}
+.court .hd b{font-size:14px}
+.court .pl{display:flex;align-items:center;padding:8px 12px;gap:10px}
+.court .pl .nm{flex:1;font-size:14px;line-height:1.3}
+.court .pl .g{font-size:13px;color:var(--muted);width:22px;text-align:center}
+.court .pl .cur{font-size:22px;font-weight:700;width:40px;height:36px;border-radius:6px;background:var(--tint);display:flex;align-items:center;justify-content:center}
+.court.is-live .pl.serving .cur{background:var(--accent);color:var(--on-accent)}
+.court .ft{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--border)}
+.court .ft .btn{font-size:14px;padding:9px 12px}
+.court.idle .body{padding:14px 12px;font-size:14px;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+.queue .row .ttl{font-size:15px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--live);display:inline-block}
+.bottomnav{flex:none;display:flex;justify-content:space-around;background:var(--surface);border-top:1px solid var(--border);padding:8px 0 18px}
+.bottomnav a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--muted);text-decoration:none}
+.bottomnav a.on{color:var(--text)}
+/* bracket v2 */
+.bk-wrap{overflow-x:auto;padding:16px 0 20px 12px}
+.bk{position:relative;width:552px;height:412px}
+.bk h4{position:absolute;top:0;font-size:12px;font-weight:600;color:var(--muted)}
+.bk-lines{position:absolute;left:0;top:0}
+.bk-lines path{fill:none;stroke:var(--bk-line,#B8C4CF);stroke-width:1.5}
+.bm{position:absolute;width:168px;height:88px;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.bm .tm{height:32px;display:flex;align-items:center;gap:6px;padding:0 8px;font-size:12.5px;position:relative}
+.bm .tm+.tm{border-top:1px solid var(--border)}
+.bm .seed{font-size:11px;color:var(--muted);width:10px;flex:none}
+.bm .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bm .sc{display:flex;gap:5px;color:var(--muted)}
+.bm .sc b{color:var(--text)}
+.bm .sc .cur{color:var(--text);font-weight:700}
+.bm .w{font-weight:700}
+.bm .w .seed{color:var(--text)}
+.bm .w::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:3px;border-radius:0 2px 2px 0;background:var(--win-mark)}
+.bm .meta{flex:1;display:flex;justify-content:space-between;align-items:center;padding:0 8px;font-size:11px;color:var(--muted);border-top:1px solid var(--border);background:var(--tint)}
+.bm.livem{border-color:var(--live);box-shadow:0 0 0 1px var(--live)}
+.srv{width:8px;height:8px;border-radius:50%;border:2px solid currentColor;display:inline-block;margin-left:6px;vertical-align:1px}
+/* F refinements: orange only for live + main CTA */
+[data-theme="f"]{--win-mark:#14453A;--tab-line:#14453A;--bk-line:#A9B7C2}
+[data-theme="f"] .court.is-live .pl.serving .cur{background:var(--primary);color:#fff}
+[data-theme="f"] .badge.ok{background:#E1EEE8;color:#14453A}
+[data-theme="f"] .badge.wait{background:#FFF1C2;color:#8A5A00}
+.chosen{font-size:11px;font-weight:700;background:#14171C;color:#fff;padding:2px 6px;border-radius:4px}
+.note{max-width:1240px;margin:28px auto 0;font-size:13px;color:#454B55;line-height:1.6}
+</style>
+</head>
+<body data-theme="f">
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.5 3.5 5.2"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><path d="M3 5h5v4H3zM3 15h5v4H3zM16 10h5v4h-5zM8 7h3v10H8M11 12h5"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+</svg>
+
+<header class="page">
+  <div>
+    <h1>Pickleball tournaments · mockups v0.1</h1>
+    <p>Three key screens for the entry → draw → results flow, mobile first. Same layout in every palette, so you can compare colour alone. Sample names and data are made up.</p>
+  </div>
+  <div class="switch" role="group" aria-label="Palette">
+    <button data-t="a" aria-pressed="false"><span class="sw"><i style="background:#13294B"></i><i style="background:#F4E04D"></i><i style="background:#F5F6F8"></i></span>A · Navy &amp; Ball Yellow</button>
+    <button data-t="b" aria-pressed="false"><span class="sw"><i style="background:#1C2127"></i><i style="background:#C2410C"></i><i style="background:#F7F5F2"></i></span>B · Slate &amp; Clay</button>
+    <button data-t="c" aria-pressed="false"><span class="sw"><i style="background:#1E4ED8"></i><i style="background:#FF7A59"></i><i style="background:#F4F6FA"></i></span>C · Cobalt &amp; Coral</button>
+    <button data-t="d" aria-pressed="false"><span class="sw"><i style="background:#142B4F"></i><i style="background:#F76B1C"></i><i style="background:#CFE6F3"></i></span>D · Navy, Orange &amp; Ice</button>
+    <button data-t="e" aria-pressed="false"><span class="sw"><i style="background:#142B4F"></i><i style="background:#FF6F4B"></i><i style="background:#CFE6F3"></i></span>E · Navy, Sunset &amp; Ice</button>
+    <button data-t="f" aria-pressed="true"><span class="sw"><i style="background:#14453A"></i><i style="background:#FF6F4B"></i><i style="background:#CFE6F3"></i></span>F · Green, Sunset &amp; Ice <span class="chosen">Chosen</span></button>
+  </div>
+</header>
+
+<main class="phones">
+
+<!-- SCREEN 1: tournament + entry -->
+<div class="col"><div class="cap">1. Tournament page and entry</div>
+<div class="phone">
+  <div class="status num"><span>9:41</span><span>●●● 5G</span></div>
+  <div class="scroll">
+    <div class="appbar"><svg class="ico"><use href="#i-back"/></svg><span class="t">Tournament</span><svg class="ico"><use href="#i-share"/></svg></div>
+    <div class="hero">
+      <div class="k">Hosted by Tom Hale · Tournament advisor</div>
+      <h2>Midlands Winter Open 2027</h2>
+      <div class="facts num">
+        <div><svg class="ico"><use href="#i-cal"/></svg>Sat 13 – Sun 14 Feb</div>
+        <div><svg class="ico"><use href="#i-pin"/></svg>Coventry Sports Hub</div>
+        <div><svg class="ico"><use href="#i-users"/></svg>8 courts · 6 events</div>
+        <div><svg class="ico"><use href="#i-tag"/></svg>Entries close 6 Feb</div>
+      </div>
+    </div>
+    <div class="cta">
+      <div class="d">Enter one or more events. You can add your partner after entering.</div>
+      <button class="btn cta-btn">Enter tournament</button>
+    </div>
+    <div class="section"><h3>Events</h3></div>
+    <div class="list num">
+      <div class="row"><div class="main"><div class="ttl">Men's doubles 4.0</div><div class="sub">Groups then knockout · Sat</div></div><div><div class="spots">22 / 24</div><div class="bar"><i style="width:92%"></i></div></div></div>
+      <div class="row"><div class="main"><div class="ttl">Women's doubles 4.0</div><div class="sub">Groups then knockout · Sat</div></div><div><div class="spots">16 / 16</div><div class="bar"><i style="width:100%"></i></div></div><span class="badge wait">Waitlist</span></div>
+      <div class="row"><div class="main"><div class="ttl">Mixed doubles 3.5</div><div class="sub">Round robin · Sun</div></div><div><div class="spots">11 / 20</div><div class="bar"><i style="width:55%"></i></div></div></div>
+      <div class="row"><div class="main"><div class="ttl">Mixed doubles 4.5+</div><div class="sub">Double elimination · Sun</div></div><div><div class="spots">9 / 16</div><div class="bar"><i style="width:56%"></i></div></div></div>
+    </div>
+    <div class="section"><h3>Your entries</h3></div>
+    <div class="list">
+      <div class="row"><div class="main"><div class="ttl">Men's doubles 4.0</div><div class="sub">with Dan Okafor</div></div><span class="badge ok">Confirmed</span></div>
+      <div class="row"><div class="main"><div class="ttl">Mixed doubles 3.5</div><div class="sub">Partner not added yet</div></div><svg class="ico muted"><use href="#i-chev"/></svg></div>
+    </div>
+    <div style="height:24px"></div>
+  </div>
+</div></div>
+
+<!-- SCREEN 2: draw -->
+<div class="col"><div class="cap">2. Draw (knockout bracket)</div>
+<div class="phone">
+  <div class="status num"><span>9:41</span><span>●●● 5G</span></div>
+  <div class="scroll">
+    <div class="appbar"><svg class="ico"><use href="#i-back"/></svg><span class="t">Men's doubles 4.0</span><svg class="ico"><use href="#i-more"/></svg></div>
+    <div class="tabs"><a>Groups</a><a class="on">Knockout</a><a>Schedule</a><a>Players</a></div>
+    <div class="chips"><span class="chip on">All rounds</span><span class="chip">Quarter-finals</span><span class="chip">Semi-finals</span><span class="chip">Final</span></div>
+    <div class="bk-wrap num"><div class="bk">
+      <h4 style="left:0">Quarter-finals</h4><h4 style="left:184px">Semi-finals</h4><h4 style="left:368px">Final</h4>
+      <svg class="bk-lines" width="540" height="412" viewBox="0 0 540 412" style="width:540px"><path d="M168 68H176V168H168M176 118H184 M168 268H176V368H168M176 318H184 M352 118H360V318H352M360 218H368"/></svg>
+      <div class="bm" style="left:0;top:24px"><div class="tm w"><span class="seed">1</span><span class="nm">Patel / Cole</span><span class="sc"><b>11</b><b>11</b></span></div><div class="tm"><span class="seed">8</span><span class="nm">Byrne / Lowe</span><span class="sc"><span>6</span><span>8</span></span></div><div class="meta"><span>Final</span><span>Ct 1</span></div></div>
+      <div class="bm" style="left:0;top:124px"><div class="tm"><span class="seed">4</span><span class="nm">Shaw / Okafor</span><span class="sc"><span>9</span><b>11</b><span>7</span></span></div><div class="tm w"><span class="seed">5</span><span class="nm">Reid / Shah</span><span class="sc"><b>11</b><span>5</span><b>11</b></span></div><div class="meta"><span>Final</span><span>Ct 2</span></div></div>
+      <div class="bm" style="left:0;top:224px"><div class="tm w"><span class="seed">3</span><span class="nm">Novak / Grant</span><span class="sc"><b>11</b><b>12</b></span></div><div class="tm"><span class="seed">6</span><span class="nm">Evans / Moore</span><span class="sc"><span>4</span><span>10</span></span></div><div class="meta"><span>Final</span><span>Ct 4</span></div></div>
+      <div class="bm livem" style="left:0;top:324px"><div class="tm"><span class="seed">2</span><span class="nm">Ward / Iqbal</span><span class="sc"><b>11</b><span>8</span><span class="cur">9</span></span></div><div class="tm"><span class="seed">7</span><span class="nm">Doyle / Price</span><span class="sc"><span>7</span><b>11</b><span class="cur">6</span></span></div><div class="meta"><span class="badge live" style="font-size:11px;padding:0 6px">Live</span><span>Ct 3</span></div></div>
+      <div class="bm" style="left:184px;top:74px"><div class="tm"><span class="seed">1</span><span class="nm">Patel / Cole</span></div><div class="tm"><span class="seed">5</span><span class="nm">Reid / Shah</span></div><div class="meta"><span>Sat 14:20</span><span>Ct 1</span></div></div>
+      <div class="bm" style="left:184px;top:274px"><div class="tm"><span class="seed">3</span><span class="nm">Novak / Grant</span></div><div class="tm"><span class="seed"></span><span class="nm muted">Winner QF4</span></div><div class="meta"><span>Sat 14:20</span><span>Ct 2</span></div></div>
+      <div class="bm" style="left:368px;top:174px"><div class="tm"><span class="seed"></span><span class="nm muted">Winner SF1</span></div><div class="tm"><span class="seed"></span><span class="nm muted">Winner SF2</span></div><div class="meta"><span>Sat 16:00</span><span>Ct 1</span></div></div>
+    </div></div>
+    <div class="legend">Swipe sideways for the final. ○ = serving. Games to 11, win by 2, best of three.</div>
+  </div>
+</div></div>
+
+<!-- SCREEN 3: live courts (organiser) -->
+<div class="col"><div class="cap">3. Live courts (organiser view)</div>
+<div class="phone">
+  <div class="status num"><span>9:41</span><span>●●● 5G</span></div>
+  <div class="scroll">
+    <div class="appbar"><span class="t">Courts</span><span class="badge num">6 of 8 in use</span></div>
+    <div class="chips"><span class="chip on">All</span><span class="chip">In play</span><span class="chip">Free</span><span class="chip">Needs result</span></div>
+    <div class="courts num">
+      <div class="court is-live">
+        <div class="hd"><b>Court 3</b><span class="badge live">Live</span><span class="muted">MD 4.0 · QF4 · Game 3</span></div>
+        <div class="pl serving"><div class="nm">C. Ward / B. Iqbal<span class="srv" title="Serving"></span></div><span class="g">11</span><span class="g">8</span><span class="cur">9</span></div>
+        <div class="pl"><div class="nm">F. Doyle / N. Price</div><span class="g">7</span><span class="g">11</span><span class="cur">6</span></div>
+        <div class="ft"><button class="btn sec">Edit score</button><button class="btn">Finish match</button></div>
+      </div>
+      <div class="court is-live">
+        <div class="hd"><b>Court 5</b><span class="badge live">Live</span><span class="muted">WD 4.0 · Group B</span></div>
+        <div class="pl"><div class="nm">E. Hart / G. Silva</div><span class="g"></span><span class="g"></span><span class="cur">4</span></div>
+        <div class="pl serving"><div class="nm">I. Kerr / O. Mensah<span class="srv" title="Serving"></span></div><span class="g"></span><span class="g"></span><span class="cur">7</span></div>
+        <div class="ft"><button class="btn sec">Edit score</button><button class="btn">Finish match</button></div>
+      </div>
+      <div class="court idle">
+        <div class="hd"><b>Court 6</b><span class="badge">Free</span><span class="muted">since 10:52</span></div>
+        <div class="body"><span>Next: MX 3.5 · Match 14</span><button class="btn" style="width:auto;font-size:14px;padding:9px 12px">Assign</button></div>
+      </div>
+    </div>
+    <div class="section"><h3>Up next</h3></div>
+    <div class="list queue num">
+      <div class="row"><div class="main"><div class="ttl">MX 3.5 · Match 14</div><div class="sub">Novak / Hart vs Byrne / Silva</div></div><span class="muted" style="font-size:14px">11:05</span></div>
+      <div class="row"><div class="main"><div class="ttl">MD 4.0 · Group A · R3</div><div class="sub">Patel / Cole vs Lowe / Moore</div></div><span class="muted" style="font-size:14px">11:10</span></div>
+    </div>
+    <div style="height:16px"></div>
+  </div>
+  <nav class="bottomnav"><a><svg class="ico"><use href="#i-list"/></svg>Events</a><a><svg class="ico"><use href="#i-tree"/></svg>Draws</a><a class="on"><svg class="ico"><use href="#i-grid"/></svg>Courts</a><a><svg class="ico"><use href="#i-gear"/></svg>Settings</a></nav>
+</div></div>
+
+</main>
+<p class="note">Notes: all numbers use tabular figures so live scores do not shift. Winners are shown by weight plus a side mark, not colour alone. "Live" always carries a text label. Font: Archivo (Google Fonts). Icons are Lucide-style line icons. See DESIGN-GUIDELINES.md for the full rules.</p>
+<script>
+document.querySelectorAll('.switch button').forEach(b=>b.addEventListener('click',()=>{
+  document.body.dataset.theme=b.dataset.t;
+  document.querySelectorAll('.switch button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  history.replaceState(null,'','#'+b.dataset.t);
+}));
+const h=location.hash.slice(1); if(['a','b','c','d','e','f'].includes(h)) document.querySelector(`.switch button[data-t="${h}"]`).click();
+</script>
+</body>
+</html>
